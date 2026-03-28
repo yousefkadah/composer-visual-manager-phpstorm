@@ -1,0 +1,60 @@
+<idea-plugin>
+    <id>com.yousefkadah.composermanager</id>
+    <name>Composer Visual Manager</name>
+    <vendor email="yousef@example.com" url="https://github.com/yousefkadah">Yousef Kadah</vendor>
+
+    <description><![CDATA[
+    A visual interface for managing PHP Composer dependencies directly from PhpStorm.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.jetbrains.php</depends>
+    <depends>com.jetbrains.php.composer</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Tool Window -->
+        <toolWindow id="Composer Manager"
+                    secondary="false"
+                    icon="/icons/composer.svg"
+                    anchor="right"
+                    factoryClass="com.yousefkadah.composermanager.toolwindow.ComposerToolWindowFactory"/>
+
+        <!-- Project Service -->
+        <projectService serviceImplementation="com.yousefkadah.composermanager.services.ComposerService"/>
+        <projectService serviceImplementation="com.yousefkadah.composermanager.services.PackagistApiService"/>
+        <projectService serviceImplementation="com.yousefkadah.composermanager.services.CacheService"/>
+
+        <!-- Notifications -->
+        <notificationGroup id="Composer Visual Manager"
+                           displayType="BALLOON"
+                           toolWindowId="Composer Manager"/>
+    </extensions>
+
+    <actions>
+        <group id="ComposerManager.ActionGroup" text="Composer Manager" description="Composer Visual Manager actions">
+            <action id="ComposerManager.Open"
+                    class="com.yousefkadah.composermanager.actions.OpenComposerManagerAction"
+                    text="Open Composer Manager"
+                    description="Open the Composer Visual Manager tool window"
+                    icon="/icons/composer.svg"/>
+            <action id="ComposerManager.Refresh"
+                    class="com.yousefkadah.composermanager.actions.RefreshAction"
+                    text="Refresh Packages"
+                    description="Refresh the package list"/>
+        </group>
+
+        <!-- Context menu on composer.json -->
+        <action id="ComposerManager.OpenFromEditor"
+                class="com.yousefkadah.composermanager.actions.OpenComposerManagerAction"
+                text="Open in Composer Manager"
+                description="Open this composer.json in Composer Visual Manager"
+                icon="/icons/composer.svg">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+
+    <projectListeners>
+        <listener class="com.yousefkadah.composermanager.listeners.ComposerFileListener"
+                  topic="com.intellij.openapi.vfs.newvfs.BulkFileListener"/>
+    </projectListeners>
+</idea-plugin>
