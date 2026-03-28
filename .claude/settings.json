@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(java -version)",
+      "Bash(brew --version)",
+      "Bash(/usr/libexec/java_home -V)"
+    ]
+  }
+}
