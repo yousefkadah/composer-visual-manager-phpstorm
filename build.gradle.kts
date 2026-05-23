@@ -1,7 +1,7 @@
 plugins {
     id("java")
     id("org.jetbrains.kotlin.jvm") version "1.9.25"
-    id("org.jetbrains.intellij.platform") version "2.2.1"
+    id("org.jetbrains.intellij.platform") version "2.5.0"
 }
 
 group = providers.gradleProperty("pluginGroup").get()
@@ -18,8 +18,9 @@ dependencies {
     intellijPlatform {
         phpstorm(providers.gradleProperty("platformVersion").get())
         bundledPlugin("com.jetbrains.php")
-        bundledPlugin("com.jetbrains.php.composer")
-        instrumentationTools()
+
+        // Verifier dependencies — used by the verifyPlugin task
+        pluginVerifier()
     }
 
     implementation("com.google.code.gson:gson:2.10.1")
@@ -58,6 +59,17 @@ intellijPlatform {
         """.trimIndent()
 
         changeNotes = """
+            <h3>1.1.2</h3>
+            <ul>
+                <li>Replace deprecated <code>TextFieldWithBrowseButton.addBrowseFolderListener(title, description, project, descriptor)</code> with the modern <code>TextBrowseFolderListener</code> + descriptor-with-title pattern (was scheduled for removal in 2024.3+)</li>
+                <li>Replace deprecated <code>ProcessAdapter</code> with <code>ProcessListener</code> (it gained default methods, so the adapter base class is no longer needed)</li>
+                <li>Verified Compatible against IntelliJ IDEA 2024.1 through 2025.2 with zero deprecation warnings</li>
+            </ul>
+            <h3>1.1.1</h3>
+            <ul>
+                <li>Fix plugin descriptor — remove obsolete <code>com.jetbrains.php.composer</code> dependency (Composer support is now part of the main PHP plugin in PhpStorm 2024.x+)</li>
+                <li>Update build to target PhpStorm 2024.2.5 while keeping runtime compatibility back to 2024.1</li>
+            </ul>
             <h3>1.0.0</h3>
             <ul>
                 <li>Initial release</li>
@@ -88,6 +100,16 @@ intellijPlatform {
 
     publishing {
         // token = providers.environmentVariable("PUBLISH_TOKEN")
+    }
+
+    pluginVerification {
+        ides {
+            ide(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.IntellijIdeaUltimate, "2024.1.7")
+            ide(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.IntellijIdeaUltimate, "2024.2.6")
+            ide(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.IntellijIdeaUltimate, "2024.3.7.1")
+            ide(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.IntellijIdeaUltimate, "2025.1.7.1")
+            ide(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.IntellijIdeaUltimate, "2025.2.6.2")
+        }
     }
 }
 

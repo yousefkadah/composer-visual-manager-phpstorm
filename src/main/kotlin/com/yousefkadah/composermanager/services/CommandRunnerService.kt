@@ -2,8 +2,8 @@ package com.yousefkadah.composermanager.services
 
 import com.intellij.execution.configurations.GeneralCommandLine
 import com.intellij.execution.process.OSProcessHandler
-import com.intellij.execution.process.ProcessAdapter
 import com.intellij.execution.process.ProcessEvent
+import com.intellij.execution.process.ProcessListener
 import com.intellij.execution.process.ProcessOutputTypes
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.project.Project
@@ -48,7 +48,7 @@ class CommandRunnerService(private val project: Project) {
 
         return try {
             val handler = OSProcessHandler(commandLine)
-            handler.addProcessListener(object : ProcessAdapter() {
+            handler.addProcessListener(object : ProcessListener {
                 override fun onTextAvailable(event: ProcessEvent, outputType: Key<*>) {
                     when (outputType) {
                         ProcessOutputTypes.STDOUT -> stdout.append(event.text)
@@ -107,7 +107,7 @@ class CommandRunnerService(private val project: Project) {
 
             try {
                 val handler = OSProcessHandler(commandLine)
-                handler.addProcessListener(object : ProcessAdapter() {
+                handler.addProcessListener(object : ProcessListener {
                     override fun onTextAvailable(event: ProcessEvent, outputType: Key<*>) {
                         when (outputType) {
                             ProcessOutputTypes.STDOUT -> {
