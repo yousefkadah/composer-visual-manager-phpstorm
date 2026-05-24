@@ -4,6 +4,7 @@ import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.ComboBox
+import com.intellij.openapi.ui.TextBrowseFolderListener
 import com.intellij.openapi.ui.TextFieldWithBrowseButton
 import com.intellij.ui.SearchTextField
 import com.intellij.ui.components.JBLabel
@@ -111,12 +112,10 @@ class SearchPanel(
         lbc.gridx = 0; lbc.gridy = 0; lbc.weightx = 0.0
         localForm.add(JBLabel("Path:"), lbc)
         lbc.gridx = 1; lbc.weightx = 1.0
-        localPathField.addBrowseFolderListener(
-            "Select Package Directory",
-            "Choose a directory containing a composer.json",
-            project,
-            FileChooserDescriptorFactory.createSingleFolderDescriptor()
-        )
+        val pathDescriptor = FileChooserDescriptorFactory.createSingleFolderDescriptor()
+            .withTitle("Select Package Directory")
+            .withDescription("Choose a directory containing a composer.json")
+        localPathField.addBrowseFolderListener(TextBrowseFolderListener(pathDescriptor, project))
         localForm.add(localPathField, lbc)
         localPanel.add(localForm, BorderLayout.NORTH)
         cardsPanel.add(localPanel, "Local Path")

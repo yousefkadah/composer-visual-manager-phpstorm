@@ -3,12 +3,18 @@
 build/
 !gradle/wrapper/gradle-wrapper.jar
 
+# IntelliJ Platform Gradle Plugin cache
+.intellijPlatform/
+
 # IntelliJ
 .idea/
 *.iml
 *.iws
 *.ipr
 out/
+
+# Claude Code workspace
+.claude/
 
 # OS
 .DS_Store

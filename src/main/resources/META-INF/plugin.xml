@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>com.yousefkadah.composermanager</id>
     <name>Composer Visual Manager</name>
-    <vendor email="yousef@example.com" url="https://github.com/yousefkadah">Yousef Kadah</vendor>
+    <vendor email="yousefkadah@gmail.com" url="https://github.com/yousefkadah">Yousef Kadah</vendor>
 
     <description><![CDATA[
     A visual interface for managing PHP Composer dependencies directly from PhpStorm.
@@ -9,7 +9,6 @@
 
     <depends>com.intellij.modules.platform</depends>
     <depends>com.jetbrains.php</depends>
-    <depends>com.jetbrains.php.composer</depends>
 
     <extensions defaultExtensionNs="com.intellij">
         <!-- Tool Window -->
